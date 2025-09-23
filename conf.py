@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.abspath('.'))
 sys.path.insert(0, os.path.abspath('./.build')) # pytorch/tutorials의 .jenkins/ 의 일부 파일들을 .build/ 에 복사하여 사용
 import pytorch_sphinx_theme
 
-import distutils.file_util
+import shutil
 import glob
 import random
 import re
@@ -297,7 +297,8 @@ for i in range(len(sphinx_gallery_conf['examples_dirs'])):
         f_dir = Path(f).parent
         gallery_subdir_path = gallery_dir / f_dir.relative_to(source_dir)
         gallery_subdir_path.mkdir(parents=True, exist_ok=True)
-        distutils.file_util.copy_file(f, gallery_subdir_path, update=True)
+        # distutils.file_util.copy_file → shutil.copy2 로 변경
+        shutil.copy2(f, gallery_subdir_path / f.name)
 
 
 # Add any paths that contain templates here, relative to this directory.

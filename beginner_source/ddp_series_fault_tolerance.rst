@@ -58,9 +58,20 @@ The snapshot saves more than just the model state; it can include
 details about the number of epochs run, optimizer states or any other
 stateful attribute of the training job necessary for its continuity.
 
+분산 학습에서는 단일 프로세스 장애가 전체 학습 작업을 중단시킬 수 있습니다. 여기서는 장애에 대한 민감도가 더 
+높을 수 있으므로, 학습 스크립트를 견고하게 만드는 것이 특히 중요합니다. 또한, 예를 들어 컴퓨팅 자원이 작업 과
+정에서 동적으로 참여하거나 이탈할 수 있도록 학습 작업이 탄력적이기를 선호할 수도 있습니다.
+
+PyTorch는 내결함성과 탄력적 학습을 제공하는 ``torchrun``이라는 유틸리티를 제공합니다. 
+장애가 발생하면, ``torchrun``은 오류를 기록하고 마지막으로 저장된 학습 작업의 "스냅샷"으로부터 모든 프로세
+스를 자동으로 재시작합니다.
+
+스냅샷은 단순히 모델 상태만 저장하는 것이 아닙니다. 스냅샷에는 실행된 에폭 수, 옵티마이저 상태 또는 학습 작업
+의 연속성에 필요한 다른 모든 상태 저장 속성에 대한 세부 정보가 포함될 수 있습니다.
+
+
 Why use ``torchrun``
 ~~~~~~~~~~~~~~~~~~~~
-
 ``torchrun`` handles the minutiae of distributed training so that you
 don't need to. For instance,
 
@@ -68,9 +79,23 @@ don't need to. For instance,
 -  No need to call ``mp.spawn`` in your script; you only need a generic ``main()`` entry point, and launch the script with ``torchrun``. This way the same script can be run in non-distributed as well as single-node and multinode setups.
 -  Gracefully restarting training from the last saved training snapshot.
 
-
 Graceful restarts
 ~~~~~~~~~~~~~~~~~~~~~
+
+
+``torchrun``을 사용하는 이유
+~~~~~~~~~~~~~~~~~~~~~
+``torchrun``은 분산 학습의 세부적인 사항들을 처리해주므로 직접 신경 쓸 필요가 없습니다. 
+예를 들면 다음과 같습니다.
+
+-  `환경 변수 <https://pytorch.org/docs/stable/elastic/run.html#environment-variables>`__ 를 설정하거나 ``rank``와 ``world_size``를 명시적으로 전달할 필요가 없습니다; ``torchrun``이 다른 여러 환경 변수와 함께 이를 할당합니다.
+-  스크립트에서 ``mp.spawn``을 호출할 필요가 없습니다. 일반적인 ``main()`` 진입점만 있으면 되고, ``torchrun``으로 스크립트를 시작하면 됩니다. 이런 방식으로 동일한 스크립트를 비분산 환경뿐만 아니라 단일 노드 및 다중 노드 설정에서도 실행할 수 있습니다.
+-  마지막으로 저장된 학습 스냅샷에서 학습을 정상적으로 재시작합니다.
+
+정상적인 재시작
+~~~~~~~~~~~~~~~~~~~~~
+
+
 For graceful restarts, you should structure your train script like:
 
 .. code:: python
