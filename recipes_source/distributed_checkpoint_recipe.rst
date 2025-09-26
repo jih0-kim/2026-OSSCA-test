@@ -1,23 +1,37 @@
 Getting Started with Distributed Checkpoint (DCP)
+
+분산 체크포인트(DCP) 시작하기
 =====================================================
 
 **Author**: `Iris Zhang <https://github.com/wz337>`__, `Rodrigo Kumpera <https://github.com/kumpera>`__, `Chien-Chin Huang <https://github.com/fegin>`__, `Lucas Pasqualin <https://github.com/lucasllc>`__
 
+**저자**: `Iris Zhang <https://github.com/wz337>`__, `Rodrigo Kumpera <https://github.com/kumpera>`__, `Chien-Chin Huang <https://github.com/fegin>`__, `Lucas Pasqualin <https://github.com/lucasllc>`__
+
 .. note::
    |edit| View and edit this tutorial in `github <https://github.com/pytorch/tutorials/blob/main/recipes_source/distributed_checkpoint_recipe.rst>`__.
-
 
 Prerequisites:
 
 -  `FullyShardedDataParallel API documents <https://pytorch.org/docs/master/fsdp.html>`__
 -  `torch.load API documents <https://pytorch.org/docs/stable/generated/torch.load.html>`__
 
+.. note::
+   |edit| 이 튜토리얼을 `GitHub <https://github.com/pytorch/tutorials/blob/main/recipes_source/distributed_checkpoint_recipe.rst>`__ 에서 확인하고 수정할 수 있습니다.
+
+사전 준비 사항:
+
+-  `FullyShardedDataParallel API 문서 <https://pytorch.org/docs/master/fsdp.html>`__
+-  `torch.load API 문서 <https://pytorch.org/docs/stable/generated/torch.load.html>`__
 
 Checkpointing AI models during distributed training could be challenging, as parameters and gradients are partitioned across trainers and the number of trainers available could change when you resume training.
 Pytorch Distributed Checkpointing (DCP) can help make this process easier.
 
+분산 학습 중에 AI 모델을 체크포인트(저장)하는 일은 쉽지 않습니다. 파라미터와 그래디언트가 여러 학습기에 분산되어 있으며, 학습을 재개할 때 사용할 수 있는 학습기의 수가 달라질 수 있기 때문입니다.  
+PyTorch Distributed Checkpointing(DCP)은 이러한 과정을 더 쉽게 만들어 줍니다.
+
 In this tutorial, we show how to use DCP APIs with a simple FSDP wrapped model.
 
+이 튜토리얼에서는 간단한 FSDP(Fully Sharded Data Parallel)로 감싼 모델을 사용해 DCP API를 활용하는 방법을 보여줍니다.
 
 How DCP works
 --------------
