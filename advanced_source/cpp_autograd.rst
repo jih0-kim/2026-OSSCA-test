@@ -1,11 +1,12 @@
 Autograd in C++ Frontend
 ========================
 
-The ``autograd`` package is crucial for building highly flexible and dynamic neural
-networks in PyTorch. Most of the autograd APIs in PyTorch Python frontend are also available
-in C++ frontend, allowing easy translation of autograd code from Python to C++.
+``autograd`` 패키지는 PyTorch에서 매우 유연하고 동적인 신경망을 구축하는 데 핵심적입니다. 
+PyTorch의 Python 프론트엔드에 있는 대부분의 autograd API는 C++ 프론트엔드에도 제공되어, 
+autograd 코드를 Python에서 C++로 쉽게 옮길 수 있습니다.
 
-In this tutorial explore several examples of doing autograd in PyTorch C++ frontend.
+
+이 튜토리얼에서는 PyTorch C++ 프론트엔드에서 autograd를 사용하는 여러 예제를 살펴봅니다.
 Note that this tutorial assumes that you already have a basic understanding of
 autograd in Python frontend. If that's not the case, please first read
 `Autograd: Automatic Differentiation <https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html>`_.
