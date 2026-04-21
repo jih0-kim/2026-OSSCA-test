@@ -6,13 +6,10 @@ TorchVision Object Detection Finetuning Tutorial
 
 ######################################################################
 #
-# For this tutorial, we will be finetuning a pre-trained `Mask
-# R-CNN <https://arxiv.org/abs/1703.06870>`_ model on the `Penn-Fudan
-# Database for Pedestrian Detection and
-# Segmentation <https://www.cis.upenn.edu/~jshi/ped_html/>`_. It contains
-# 170 images with 345 instances of pedestrians, and we will use it to
-# illustrate how to use the new features in torchvision in order to train
-# an object detection and instance segmentation model on a custom dataset.
+# 이 튜토리얼에서 `보행자 검출 및 분할을 위한 Penn-Fudan 데이터베이스 <https://www.cis.upenn.edu/~jshi/ped_html/>`_ 를 사용해 사전 학습된 `Mask
+# R-CNN <https://arxiv.org/abs/1703.06870>`_ 모델을 미세조정(finetuning) 하겠습니다. 
+# 보행자 검출 및 분할을 위한 Penn-Fudan 데이터베이스는 170장의 이미지와 345장의 보행자 인스턴스를 포함하며 
+# 사용자 정의 데이터셋으로 객체 탐지 및 인스턴스 분할을 학습할 때 torchvision의 새 특징을 어떻게 사용할지 설명하기 위해 사용하겠습니다.
 #
 #
 # .. note ::
