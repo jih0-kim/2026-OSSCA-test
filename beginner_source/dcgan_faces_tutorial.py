@@ -1,29 +1,25 @@
 # -*- coding: utf-8 -*-
 """
-DCGAN Tutorial
+DCGAN 튜토리얼
 ==============
 
-**Author**: `Nathan Inkawhich <https://github.com/inkawhich>`__
+**저자**: `Nathan Inkawhich <https://github.com/inkawhich>`__
 
 """
 
 
 ######################################################################
-# Introduction
+# 게요
 # ------------
 # 
-# This tutorial will give an introduction to DCGANs through an example. We
-# will train a generative adversarial network (GAN) to generate new
-# celebrities after showing it pictures of many real celebrities. Most of
-# the code here is from the DCGAN implementation in
-# `pytorch/examples <https://github.com/pytorch/examples>`__, and this
-# document will give a thorough explanation of the implementation and shed
-# light on how and why this model works. But don’t worry, no prior
-# knowledge of GANs is required, but it may require a first-timer to spend
-# some time reasoning about what is actually happening under the hood.
-# Also, for the sake of time it will help to have a GPU, or two. Lets
-# start from the beginning.
-# 
+# 이 튜토이러은 예제를 통해 DCGAN을 소개합니다. 수많은 실제 연예인 사진을 보여준 뒤, 새로운 연예인
+# 얼굴을 생성하도록 적대적 생성형 네트워크(GAN)를 학습합니다. 사용된 대부분의 코드는
+# `pytorch/examples <https://github.com/pytorch/examples>`__ 의 DCGAN 구현에서
+# 가져왔으며, 이 문서는 구현에 대한 상세한 설명과 이 모델이 어떻게, 그리고 왜 작동하는지 설명합니다.
+# 적대적 생성형 네트워크에 대한 사전 지식이 필수는 아니지만, 입문자라면 내부적으로 어떤 일이 일어나는지
+# 파악하는 데 시간이 조금 걸릴 수 있습니다. 또한 시간 절약을 위해 GPU가 한두 개 정도 있는 것이 좋습니다.
+# 처음부터 시작해 보겠습니다.
+#
 # Generative Adversarial Networks
 # -------------------------------
 # 
