@@ -9,9 +9,9 @@
 `Optimization <optimization_tutorial.html>`_ ||
 `Save & Load Model <saveloadrun_tutorial.html>`_
 
-Quickstart
+빠른 시작(Quickstart)
 ===================
-This section runs through the API for common tasks in machine learning. Refer to the links in each section to dive deeper.
+이 장에서는 일반적인 머신러닝 작업을 위한 API를 살펴봅니다. 더 자세히 알아보려면 각 장의 링크를 참고하세요.
 
 Working with data
 -----------------
