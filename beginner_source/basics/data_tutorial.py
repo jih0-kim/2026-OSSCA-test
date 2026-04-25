@@ -9,18 +9,16 @@
 `Optimization <optimization_tutorial.html>`_ ||
 `Save & Load Model <saveloadrun_tutorial.html>`_
 
-Datasets & DataLoaders
+데이터셋과 데이터로더
 ======================
 
 """
 
 #################################################################
-# Code for processing data samples can get messy and hard to maintain; we ideally want our dataset code
-# to be decoupled from our model training code for better readability and modularity.
-# PyTorch provides two data primitives: ``torch.utils.data.DataLoader`` and ``torch.utils.data.Dataset``
-# that allow you to use pre-loaded datasets as well as your own data.
-# ``Dataset`` stores the samples and their corresponding labels, and ``DataLoader`` wraps an iterable around
-# the ``Dataset`` to enable easy access to the samples.
+# 데이터 샘플을 처리하는 코드는 복잡하고 유지보수가 어려워질 수 있습니다.
+# 가독성과 모듈성을 높이려면 데이터셋 코드를 모델 학습 코드로부터 분리하는 것이 이상적입니다.
+# PyTorch는 ``torch.utils.data.DataLoader`` 와 ``torch.utils.data.Dataset`` 이라는 두 가지 데이터 기본 요소를 제공하여, 미리 준비된 데이터셋이나 직접 만든 데이터를 사용할 수 있도록 합니다.
+# ``Dataset`` 은 샘플과 해당하는 정답(label)을 저장하고, ``DataLoader`` 는 ``Dataset`` 을 순회 가능한 객체로 감싸 샘플에 쉽게 접근하도록 합니다.
 #
 # PyTorch domain libraries provide a number of pre-loaded datasets (such as FashionMNIST) that
 # subclass ``torch.utils.data.Dataset`` and implement functions specific to the particular data.
