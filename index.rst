@@ -169,8 +169,8 @@
 .. Audio
 
 .. customcarditem::
-   :header: Audio IO
-   :card_description: Learn to load data with torchaudio.
+   :header: 오디오 입출력
+   :card_description: torchaudio로 오디오 데이터를 불러오는 방법을 학습합니다.
    :image: _static/img/thumbnails/cropped/torchaudio-Tutorial.png
    :link: beginner/audio_io_tutorial.html
    :tags: Audio
