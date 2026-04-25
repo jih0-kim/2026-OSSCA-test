@@ -9,14 +9,14 @@
 `Optimization <optimization_tutorial.html>`_ ||
 `Save & Load Model <saveloadrun_tutorial.html>`_
 
-Build the Neural Network
+신경망 구성하기
 ========================
 
-Neural networks comprise of layers/modules that perform operations on data.
-The `torch.nn <https://pytorch.org/docs/stable/nn.html>`_ namespace provides all the building blocks you need to
-build your own neural network. Every module in PyTorch subclasses the `nn.Module <https://pytorch.org/docs/stable/generated/torch.nn.Module.html>`_.
-A neural network is a module itself that consists of other modules (layers). This nested structure allows for
-building and managing complex architectures easily.
+신경망은 데이터에 대한 연산을 수행하는 계층/모듈로 구성되어 있습니다.
+`torch.nn <https://pytorch.org/docs/stable/nn.html>`_ 네임스페이스는 신경망을 구성하는 데 필요한 모든 구성 요소를 제공합니다.
+파이토치의 모든 모듈은 `nn.Module <https://pytorch.org/docs/stable/generated/torch.nn.Module.html>`_\을 상속(subclassing)합니다.
+신경망은 다른 모듈들로 이루어진 모듈 자체이며, 이러한 중첩 구조를 통해
+복잡한 아키텍처를 쉽게 구성하고 관리할 수 있습니다.
 
 In the following sections, we'll build a neural network to classify images in the FashionMNIST dataset.
 
@@ -35,7 +35,11 @@ from torchvision import datasets, transforms
 # We want to be able to train our model on an `accelerator <https://pytorch.org/docs/stable/torch.html#accelerators>`__
 # such as CUDA, MPS, MTIA, or XPU. If the current accelerator is available, we will use it. Otherwise, we use the CPU.
 
-device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
+device = (
+    torch.accelerator.current_accelerator().type
+    if torch.accelerator.is_available()
+    else "cpu"
+)
 print(f"Using {device} device")
 
 ##############################################
@@ -45,12 +49,13 @@ print(f"Using {device} device")
 # initialize the neural network layers in ``__init__``. Every ``nn.Module`` subclass implements
 # the operations on input data in the ``forward`` method.
 
+
 class NeuralNetwork(nn.Module):
     def __init__(self):
         super().__init__()
         self.flatten = nn.Flatten()
         self.linear_relu_stack = nn.Sequential(
-            nn.Linear(28*28, 512),
+            nn.Linear(28 * 28, 512),
             nn.ReLU(),
             nn.Linear(512, 512),
             nn.ReLU(),
@@ -61,6 +66,7 @@ class NeuralNetwork(nn.Module):
         x = self.flatten(x)
         logits = self.linear_relu_stack(x)
         return logits
+
 
 ##############################################
 # We create an instance of ``NeuralNetwork``, and move it to the ``device``, and print
@@ -98,7 +104,7 @@ print(f"Predicted class: {y_pred}")
 # will take a sample minibatch of 3 images of size 28x28 and see what happens to it as
 # we pass it through the network.
 
-input_image = torch.rand(3,28,28)
+input_image = torch.rand(3, 28, 28)
 print(input_image.size())
 
 ##################################################
@@ -118,7 +124,7 @@ print(flat_image.size())
 # The `linear layer <https://pytorch.org/docs/stable/generated/torch.nn.Linear.html>`_
 # is a module that applies a linear transformation on the input using its stored weights and biases.
 #
-layer1 = nn.Linear(in_features=28*28, out_features=20)
+layer1 = nn.Linear(in_features=28 * 28, out_features=20)
 hidden1 = layer1(flat_image)
 print(hidden1.size())
 
@@ -138,7 +144,6 @@ hidden1 = nn.ReLU()(hidden1)
 print(f"After ReLU: {hidden1}")
 
 
-
 #################################################
 # nn.Sequential
 # ^^^^^^^^^^^^^^^^^^^^^^
@@ -146,13 +151,8 @@ print(f"After ReLU: {hidden1}")
 # container of modules. The data is passed through all the modules in the same order as defined. You can use
 # sequential containers to put together a quick network like ``seq_modules``.
 
-seq_modules = nn.Sequential(
-    flatten,
-    layer1,
-    nn.ReLU(),
-    nn.Linear(20, 10)
-)
-input_image = torch.rand(3,28,28)
+seq_modules = nn.Sequential(flatten, layer1, nn.ReLU(), nn.Linear(20, 10))
+input_image = torch.rand(3, 28, 28)
 logits = seq_modules(input_image)
 
 ################################################################
