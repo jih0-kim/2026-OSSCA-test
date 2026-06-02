@@ -3,19 +3,17 @@
 PyTorch: Tensors
 ----------------
 
-A third order polynomial, trained to predict :math:`y=\sin(x)` from :math:`-\pi`
-to :math:`pi` by minimizing squared Euclidean distance.
+제곱 유클리드 거리를 최소화함으로써 :math:`-\pi`부터 :math:`pi`까지의 구간에서
+:math:`y=\sin(x)`을 예측하도록 3차 다항식을 학습합니다.
 
-This implementation uses PyTorch tensors to manually compute the forward pass,
-loss, and backward pass.
+이 구현은 PyTorch Tensor를 사용하여 순전파, 손실, 역전파를 직접 계산합니다.
 
-A PyTorch Tensor is basically the same as a numpy array: it does not know
-anything about deep learning or computational graphs or gradients, and is just
-a generic n-dimensional array to be used for arbitrary numeric computation.
+PyTorch Tensor는 기본적으로 NumPy 배열과 유사하게 딥러닝, 연산 그래프, 
+또는 변화도에 대한 정보를 스스로 가지고 있지 않으며, 임의의 수치 연산을 위해 사용되는
+일반적인 n-차원 배열입니다.
 
-The biggest difference between a numpy array and a PyTorch Tensor is that
-a PyTorch Tensor can run on either CPU or GPU. To run operations on the GPU,
-just cast the Tensor to a cuda datatype.
+PyTorch 텐서는 CPU 및 GPU에서도 연산을 수행할 수 있다는 점에서 NumPy 배열과 다릅니다.
+GPU에서 연산을 수행하려면 텐서를 CUDA 데이터 타입으로 변환하기만 하면 됩니다.
 """
 
 import torch
